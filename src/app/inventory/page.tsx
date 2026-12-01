@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 import { Warehouse } from 'lucide-react';
 import InventorySearch from '@/components/InventorySearch';
+import InventoryExportButton from './InventoryExportButton';
 import PageLayout from '@/components/PageLayout';
 
 export const dynamic = 'force-dynamic';
@@ -181,11 +182,12 @@ export async function InventoryContent() {
 
   return (
     <>
-      <div className="mb-4 sm:mb-6 flex items-center justify-between px-2 sm:px-0">
+      <div className="mb-4 sm:mb-6 flex flex-wrap items-center justify-between gap-3 px-2 sm:px-0">
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white">Kho hàng</h1>
           <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 mt-0.5">Xem tồn kho, loại hàng, tình trạng sản phẩm.</p>
         </div>
+        <InventoryExportButton />
       </div>
 
       {/* Search + Table + Stats — Client Component (stats tính theo kho của user) */}
