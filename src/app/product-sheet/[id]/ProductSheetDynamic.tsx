@@ -103,7 +103,7 @@ export default function ProductSheetDynamic({
         {/* Lưu kho tại — nằm ngang */}
         <div className="flex gap-x-6 items-center flex-nowrap w-full overflow-hidden">
           <div className="font-bold text-gray-900 uppercase tracking-widest text-[17px] whitespace-nowrap pt-0.5 shrink-0">Lưu kho tại</div>
-          <div className="flex gap-x-5 items-center flex-nowrap w-full">
+          <div className="flex gap-x-5 items-center flex-nowrap w-full print:flex-wrap print:gap-y-1 print:min-w-0">
             {warehouses?.map((k, i) => {
               const checked = loaded && isWarehouseChecked(k);
               return (

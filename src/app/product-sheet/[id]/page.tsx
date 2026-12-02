@@ -3,7 +3,8 @@ import { getSupabaseAdmin } from '@/lib/supabase/server';
 import Image from 'next/image';
 import Link from 'next/link';
 import QRCodeDisplay from '@/components/QRCodeDisplay';
-import { ArrowLeft, Printer, Truck } from 'lucide-react';
+import { ArrowLeft, Truck } from 'lucide-react';
+import PrintButton from '@/components/PrintButton';
 import { notFound } from 'next/navigation';
 import ProductSheetDynamic from './ProductSheetDynamic';
 
@@ -194,23 +195,9 @@ export default async function ProductSheetPage({
             <Truck size={16} />
             Xuất hàng
           </Link>
-          <button
-            onClick={undefined}
-            id="print-btn"
-            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 text-sm font-bold text-white bg-[#1B2A4A] px-4 sm:px-5 py-2.5 rounded-xl shadow-md hover:bg-[#162240] transition-colors min-h-[44px]"
-          >
-            <Printer size={16} />
-            In phiếu
-          </button>
+          <PrintButton className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 text-sm font-bold text-white bg-[#1B2A4A] px-4 sm:px-5 py-2.5 rounded-xl shadow-md hover:bg-[#162240] transition-colors min-h-[44px]" />
         </div>
       </div>
-
-      {/* Print script */}
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `document.getElementById('print-btn')?.addEventListener('click', function() { window.print(); });`,
-        }}
-      />
 
       {/* ── Landscape Sheet Container ───────────────────────── */}
       <div className="product-sheet-container w-[210mm] min-h-[297mm] bg-white shadow-xl flex flex-col relative overflow-hidden box-border times-font-force mx-auto">
@@ -319,17 +306,17 @@ export default async function ProductSheetPage({
               font-family: 'Times New Roman', Times, serif !important;
             }
             /* Mobile preview - scale the A4 sheet down to fit screen */
-            @media (max-width: 768px) {
+            @media screen and (max-width: 768px) {
               .product-sheet-container {
                 transform: scale(var(--sheet-scale, 0.45));
                 transform-origin: top center;
                 margin-bottom: calc((297mm * (var(--sheet-scale, 0.45) - 1)));
               }
             }
-            @media (min-width: 480px) and (max-width: 768px) {
+            @media screen and (min-width: 480px) and (max-width: 768px) {
               .product-sheet-container { --sheet-scale: 0.6; }
             }
-            @media (min-width: 640px) and (max-width: 768px) {
+            @media screen and (min-width: 640px) and (max-width: 768px) {
               .product-sheet-container { --sheet-scale: 0.75; }
             }
             @media print {
